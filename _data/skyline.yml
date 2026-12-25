@@ -4,8 +4,7 @@
 active: v54
 
 # Interpretive AI-generated illustrations, guided by CC0 photographs by
-# Cbaile19 on Wikimedia Commons. v02, v55 and v54 also used a screenshot of
-# the henry.codes footer as a texture reference (rights not verified).
+# Cbaile19 on Wikimedia Commons.
 #
 #   image        required, file in assets/images/skylines/
 #   webp         optional, smaller version served when supported
