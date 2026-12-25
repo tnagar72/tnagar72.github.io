@@ -1,0 +1,32 @@
+# Skyline above the footer on /writing/.
+# To swap: set `active` to a key under `variants` and rebuild.
+# Set `active: none` to hide it.
+active: v54
+
+# Interpretive AI-generated illustrations, guided by CC0 photographs by
+# Cbaile19 on Wikimedia Commons. v02, v55 and v54 also used a screenshot of
+# the henry.codes footer as a texture reference (rights not verified).
+#
+#   image        required, file in assets/images/skylines/
+#   webp         optional, smaller version served when supported
+#   crown        optional, overlay that sharpens the PPG Place spires
+#   white_sky    true turns the off-white sky pure white
+variants:
+  v02:  # Soft airy grain
+    image: finalist-02.png
+    webp: finalist-02.webp
+    alt: "Interpretive Pittsburgh skyline fading into the footer"
+  v55:  # Soft airy grain, white sky
+    image: finalist-02.png
+    webp: finalist-02.webp
+    white_sky: true
+    alt: "Interpretive Pittsburgh skyline fading into the footer"
+  v54:  # Airy skyline, PPG crown, white sky
+    image: finalist-54.png
+    webp: finalist-54.webp
+    crown: finalist-54-crown.png
+    white_sky: true
+    alt: "Interpretive Pittsburgh skyline fading into the footer"
+  v53:  # Airy skyline with a bridge
+    image: finalist-53-bridge.png
+    alt: "Interpretive illustration of the Pittsburgh skyline and a suspension bridge"
