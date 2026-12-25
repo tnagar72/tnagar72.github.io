@@ -1,34 +1,18 @@
-# Footer column definitions for writing pages.
-# Each column is referenced by alias from footer_presets.yml.
-# Three column shapes: single-link, link-group, social-list.
+# Footer columns for the writing pages. Order is set in footer_presets.yml.
+#
+# To add a column: add an entry here, then add its key to a preset.
+#   shape: links     title, links: [{ text, url }]
+#   shape: social    title, social_keys: names from _data/social.yaml
+#   wide: true       takes two of the six grid columns
 
 home:
-  use_version: true                 # post-footer renders meta_title as site.data.site.version
-  shape: single-link
-  link: { text: "Home", url: "/" }
-
-writing:
-  meta_title: "Sections"
-  shape: link-group
+  use_version: true
+  shape: links
   links:
-    - { text: "Writing", url: "/writing/", description: "Essays, notes, observations" }
-    - { text: "Research", url: "/research/", description: "Papers, talks, ongoing work" }
-    - { text: "Projects", url: "/projects/", description: "Builds and experiments" }
-
-about:
-  meta_title: "About"
-  shape: link-group
-  links:
-    - { text: "Home", url: "/", description: "About me & research" }
-    - { text: "Field Notes", url: "/field-notes", description: "Photos & postcards" }
+    - { text: "Home", url: "/" }
 
 elsewhere:
-  meta_title: "Elsewhere"
-  shape: social-list
-  # Refers to entries by `name` in _data/social.yaml
+  title: "Elsewhere"
+  shape: social
+  wide: true
   social_keys: [github, linkedin, scholar, bluesky, email, twitter]
-
-contact:
-  meta_title: "Contact"
-  shape: single-link
-  link: { text: "tanaynagar7@gmail.com", url: "mailto:tanaynagar7@gmail.com" }

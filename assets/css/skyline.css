@@ -31,3 +31,9 @@
   pointer-events:none;
   background:linear-gradient(to bottom,#fff 0%,transparent 18%,transparent 65%,var(--color-bg-on-dark) 100%)
 }
+
+/* 1px overlap hides the sub-pixel seam under the image. */
+.post-root .writing-skyline ~ .footer {
+  position:relative;
+  margin-block-start:-1px
+}

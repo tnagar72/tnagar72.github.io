@@ -1321,112 +1321,75 @@ html, body {
   color: var(--color-text-on-dark);
   padding: 4rem 2rem 3rem;
   margin-block-start: 4rem;
+  font-family: var(--font-sans);
 }
-.post-root .footer__nav {
+.post-root .footer__nav,
+.post-root .footer__colophon {
   display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;
+  align-items: start;
   max-width: 1400px;
   margin: 0 auto;
 }
+.post-root .footer__colophon {
+  gap: 0.5rem 2rem;
+  margin-block-start: 3rem;
+  font-size: 0.8125rem;
+  color: #aaa6a2;
+}
 @media (min-width: 900px) {
-  .post-root .footer__nav {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-  .post-root .footer__section--social { grid-column: span 2; }
+  .post-root .footer__nav,
+  .post-root .footer__colophon { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .post-root .footer__section--wide,
+  .post-root .footer__colophon > span { grid-column: span 2; }
 }
-.post-root .footer__section { display: flex; flex-direction: column; gap: 0.5rem; }
-.post-root .footer__meta-title {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--color-text-faint);
-  margin-block-end: 0.5rem;
-}
-.post-root .footer__link {
-  color: var(--color-text-on-dark);
-  font-size: 1rem;
-  display: inline-block;
-  align-self: start;
-  position: relative;
-}
-.post-root .footer__link::after {
-  content: ''; position: absolute; bottom: -2px; left: 0;
-  width: 100%; height: 1px; background-color: currentColor;
-  transform: scaleX(0); transform-origin: 0 0;
-  transition: transform 0.2s var(--ease-out);
-}
-.post-root .footer__link:hover::after { transform: scaleX(1); }
-
-/* Social list with inline SVG icons — hybrid set:
-     GitHub + LinkedIn = filled paths (16×16 viewBox, slightly smaller)
-     Scholar + Bluesky + Twitter = filled outline (24×24 viewBox)
-     Email = stroked outline (24×24)
-   All use currentColor so they inherit the white footer text color. */
-.post-root .social-list {
+.post-root .footer__trail { max-width: 1400px; margin: 0 auto 2.5rem; }
+.post-root .footer__trail ol { display: flex; flex-wrap: wrap; line-height: 1.5; }
+.post-root .footer__trail li + li::before { content: '→'; content: '→' / ''; margin-inline: 0.5rem; color: #aaa6a2; }
+.post-root .footer__section {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 0.5rem;
-  padding: 0;
-  margin: 0;
-  list-style: none;
 }
-.post-root .social-list__list-item {
-  display: flex;
-  align-items: center;
-  gap: 0.75ch;
+.post-root .footer__meta-title {
   font-size: 1rem;
+  line-height: 1.25;
+  text-transform: uppercase;
+  color: #aaa6a2;
+  margin-block-end: 0.5rem;
 }
-.post-root .social-list__icon {
-  width: 1.125rem;
-  height: 1.125rem;
-  flex-shrink: 0;
+.post-root .footer__link-row {
+  color: var(--color-text-on-dark);
+  line-height: 1.5;
+  text-decoration: none;
+}
+.post-root .footer__colophon .footer__link-row { color: inherit; justify-self: start; }
+.post-root .footer__link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  padding-block-end: 2px;
+  transition: background-size 0.25s var(--ease-out);
+}
+.post-root .footer__link-row:hover .footer__link,
+.post-root .footer__link-row:focus-visible .footer__link { background-size: 100% 1px; }
+.post-root .footer__link-row:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .post-root .footer__link { transition: none; }
+}
+.post-root .footer__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-text-on-dark);
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-inline-end: 0.75ch;
+  vertical-align: -0.2em;
 }
-.post-root .social-list__icon svg { width: 100%; height: 100%; display: block; }
-/* GitHub + LinkedIn have 16×16 viewBoxes — render at 1rem so the
-   filled paths don't look heavier than the 24×24 outline icons. */
-.post-root .social-list__list-item:nth-child(1) .social-list__icon svg,
-.post-root .social-list__list-item:nth-child(2) .social-list__icon svg {
-  width: 1rem;
-  height: 1rem;
-}
-.post-root .social-list__link {
-  position: relative;
-  z-index: 0;
-  color: var(--color-text-on-dark);
-  text-decoration: none;
-  display: inline-block;
-}
-.post-root .social-list__link::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background-color: currentColor;
-  transform: scaleX(0);
-  transform-origin: 0 0;
-  transition: transform 0.2s var(--ease-out);
-}
-.post-root .social-list__link:hover::after { transform: scaleX(1); }
-
-.post-root .footer__colophon {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
-  max-width: 1400px;
-  margin: 3rem auto 0;
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  color: var(--color-text-faint);
-}
+.post-root .footer__icon svg { width: 100%; height: 100%; display: block; }
+/* These two have 16x16 viewBoxes and look heavy at full size. */
+.post-root .footer__icon--github svg,
+.post-root .footer__icon--linkedin svg { width: 1rem; height: 1rem; }
 
 /* Section numbers are controlled by body[data-section-numbers]; in
    production that attribute is set by Jekyll from the post frontmatter
