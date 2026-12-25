@@ -426,12 +426,3 @@ body.layout-writing-index .field-authors--marquee::after {
   right: 0;
   background: linear-gradient(to left, var(--color-background), transparent);
 }
-
-/* ============================================================
-   Footer colophon override — swap JetBrains Mono for Spline Sans
-   Mono on this page's colophon row only. Scoped to this layout's
-   body class so other pages keep the default mono.
-   ============================================================ */
-body.layout-writing-index .post-root .footer__colophon {
-  font-family: var(--font-mono-display);
-}
